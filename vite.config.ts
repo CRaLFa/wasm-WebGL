@@ -2,6 +2,8 @@ import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  // GitHub Pages ではリポジトリ名のディレクトリで配信される。
+  base: '/wasm-WebGL/',
   build: {
     rollupOptions: {
       input: {

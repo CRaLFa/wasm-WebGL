@@ -23,7 +23,7 @@ pub async fn start() -> Result<(), JsValue> {
     let vao = create_vao(&gl, &[&vertices, &normals, &coordinates], &[0, 1, 2], &indices, vertex_count)?;
     gl.bind_vertex_array(Some(&vao));
 
-    let texture = create_texture(&gl, "/texture.png").await?;
+    let texture = create_texture(&gl, "../texture.png").await?;
     gl.active_texture(GL::TEXTURE0);
     gl.bind_texture(GL::TEXTURE_2D, Some(&texture));
 
