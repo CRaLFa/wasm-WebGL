@@ -1,16 +1,45 @@
 # wasm-WebGL
 
-WebGL powered by WebAssembly written in Rust
+Spinning-cube WebGL 2 demos written in Rust and compiled to WebAssembly
 
 <https://cralfa-webgl.netlify.app/>
 
+## Demos
+
+| Demo | Description |
+| --- | --- |
+| [basic](https://cralfa-webgl.netlify.app/basic/) | Cube with interpolated vertex colors |
+| [light](https://cralfa-webgl.netlify.app/light/) | Directional light with diffuse, specular and ambient components |
+| [texture](https://cralfa-webgl.netlify.app/texture/) | Texture mapping with a point light |
+
+## Project structure
+
+```
+common/         Shared crate (WebGL setup, cube geometry, matrices, render loop)
+basic/          Each demo has its own HTML page, TypeScript entry point (src/)
+light/          and Rust crate with GLSL shaders (wasm/)
+texture/
+public/         Static assets
+```
+
 ## Prerequisites
 
-* [wasm-pack](https://rustwasm.github.io/wasm-pack/)
+* [Rust](https://www.rust-lang.org/tools/install)
+* [wasm-pack](https://github.com/drager/wasm-pack)
+* [Node.js](https://nodejs.org/) 20.19+ or 22.12+
 
 ## Run dev-server
 
 ```
-$ npm i
+$ npm ci
 $ npm run dev
+```
+
+After editing Rust or GLSL files, run `npm run wasm` to rebuild the WebAssembly modules.
+
+## Build
+
+```
+$ npm run build
+$ npm run preview
 ```

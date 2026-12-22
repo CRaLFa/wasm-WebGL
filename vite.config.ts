@@ -5,10 +5,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        index: resolve(__dirname, 'index.html'),
-        basic: resolve(__dirname, 'basic/index.html'),
-        light: resolve(__dirname, 'light/index.html'),
-        texture: resolve(__dirname, 'texture/index.html'),
+        index: resolve(import.meta.dirname, 'index.html'),
+        basic: resolve(import.meta.dirname, 'basic/index.html'),
+        light: resolve(import.meta.dirname, 'light/index.html'),
+        texture: resolve(import.meta.dirname, 'texture/index.html'),
       },
     },
   },
