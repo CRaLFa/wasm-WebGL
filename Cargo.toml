@@ -1,0 +1,3 @@
+[workspace]
+resolver = "2"
+members = ["common", "basic/wasm", "light/wasm", "texture/wasm"]
